@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>Kreasiku.UI</AssemblyName>
+    <RootNamespace>Kreasiku.UI</RootNamespace>
+    <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Kreasiku.Core\Kreasiku.Core.csproj" />
+    <ProjectReference Include="..\Kreasiku.Engine\Kreasiku.Engine.csproj" />
+    <PackageReference Include="Blitz.Net.Avalonia" Version="1.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\Fonts\**" />
+    <AvaloniaResource Include="Assets\Art\**" />
+    <AvaloniaResource Include="Assets\Sprites\**" />
+  </ItemGroup>
+</Project>

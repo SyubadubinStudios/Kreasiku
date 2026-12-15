@@ -1,0 +1,14 @@
+<Project>
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Authors>Ariana Mischa Fadhila (Syubadubin Studios)</Authors>
+    <Company>Syubadubin Studios</Company>
+    <Product>Kreasiku: Dunia Imajinasi Anak Nusantara</Product>
+    <Copyright>Copyright (c) 2026 Ariana Mischa Fadhila - Syubadubin Studios</Copyright>
+    <Version>1.0.0</Version>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+</Project>

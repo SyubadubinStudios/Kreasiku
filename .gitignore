@@ -424,3 +424,13 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# Kreasiku local release artifacts & private signing keys
+releases/
+*.keystore
+*.jks
+*.msi
+*.apk
+*.aab
+GptImageFlare_History.json
+.mcp.json

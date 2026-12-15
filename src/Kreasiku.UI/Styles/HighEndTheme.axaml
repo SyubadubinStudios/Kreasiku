@@ -1,0 +1,265 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <Styles.Resources>
+    <!-- Bundled Open-Source OFL Typography Stack (Zero Inter/Arial/Roboto) -->
+    <FontFamily x:Key="DisplayFont">avares://Kreasiku.UI/Assets/Fonts#Fredoka</FontFamily>
+    <FontFamily x:Key="BodyFont">avares://Kreasiku.UI/Assets/Fonts#Plus Jakarta Sans</FontFamily>
+    <FontFamily x:Key="MonoFont">avares://Kreasiku.UI/Assets/Fonts#JetBrains Mono</FontFamily>
+
+    <!-- Warm Sunlit Nusantara Storybook Palette -->
+    <Color x:Key="PaperBgColor">#FDFBF5</Color>
+    <Color x:Key="PaperWarmColor">#F5EFE4</Color>
+    <Color x:Key="BezelOuterColor">#EBE1D2</Color>
+    <Color x:Key="BezelRimColor">#DFD1BC</Color>
+    <Color x:Key="CardCoreColor">#FFFDF8</Color>
+    <Color x:Key="InkPrimaryColor">#231B15</Color>
+    <Color x:Key="InkSecondaryColor">#64564A</Color>
+    <Color x:Key="InkMutedColor">#948477</Color>
+
+    <Color x:Key="AccentTerracottaColor">#E55A43</Color>
+    <Color x:Key="AccentMangoColor">#F4A226</Color>
+    <Color x:Key="AccentPandanColor">#1D9A72</Color>
+    <Color x:Key="AccentSkyColor">#2A82D9</Color>
+    <Color x:Key="AccentHibiscusColor">#E85583</Color>
+
+    <SolidColorBrush x:Key="PaperBgBrush" Color="{StaticResource PaperBgColor}" />
+    <SolidColorBrush x:Key="PaperWarmBrush" Color="{StaticResource PaperWarmColor}" />
+    <SolidColorBrush x:Key="BezelOuterBrush" Color="{StaticResource BezelOuterColor}" />
+    <SolidColorBrush x:Key="BezelRimBrush" Color="{StaticResource BezelRimColor}" />
+    <SolidColorBrush x:Key="CardCoreBrush" Color="{StaticResource CardCoreColor}" />
+    <SolidColorBrush x:Key="InkPrimaryBrush" Color="{StaticResource InkPrimaryColor}" />
+    <SolidColorBrush x:Key="InkSecondaryBrush" Color="{StaticResource InkSecondaryColor}" />
+    <SolidColorBrush x:Key="InkMutedBrush" Color="{StaticResource InkMutedColor}" />
+
+    <SolidColorBrush x:Key="AccentTerracottaBrush" Color="{StaticResource AccentTerracottaColor}" />
+    <SolidColorBrush x:Key="AccentMangoBrush" Color="{StaticResource AccentMangoColor}" />
+    <SolidColorBrush x:Key="AccentPandanBrush" Color="{StaticResource AccentPandanColor}" />
+    <SolidColorBrush x:Key="AccentSkyBrush" Color="{StaticResource AccentSkyColor}" />
+    <SolidColorBrush x:Key="AccentHibiscusBrush" Color="{StaticResource AccentHibiscusColor}" />
+  </Styles.Resources>
+
+  <!-- Global Typography Defaults -->
+  <Style Selector="Window">
+    <Setter Property="FontFamily" Value="{StaticResource BodyFont}" />
+    <Setter Property="Foreground" Value="{StaticResource InkPrimaryBrush}" />
+    <Setter Property="Background" Value="{StaticResource PaperBgBrush}" />
+  </Style>
+
+  <Style Selector="TextBlock">
+    <Setter Property="FontFamily" Value="{StaticResource BodyFont}" />
+    <Setter Property="Foreground" Value="{StaticResource InkPrimaryBrush}" />
+  </Style>
+
+  <Style Selector="TextBlock.display">
+    <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="Foreground" Value="{StaticResource InkPrimaryBrush}" />
+  </Style>
+
+  <Style Selector="TextBlock.eyebrow">
+    <Setter Property="FontFamily" Value="{StaticResource BodyFont}" />
+    <Setter Property="FontSize" Value="10.5" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="LetterSpacing" Value="1.8" />
+    <Setter Property="Foreground" Value="{StaticResource AccentTerracottaBrush}" />
+  </Style>
+
+  <Style Selector="TextBlock.mono">
+    <Setter Property="FontFamily" Value="{StaticResource MonoFont}" />
+    <Setter Property="FontWeight" Value="Bold" />
+  </Style>
+
+  <!-- Double-Bezel Outer Machined Tray -->
+  <Style Selector="Border.bezel-outer">
+    <Setter Property="CornerRadius" Value="26" />
+    <Setter Property="Padding" Value="5" />
+    <Setter Property="Background" Value="#D8EDE4D6" />
+    <Setter Property="BorderBrush" Value="{StaticResource BezelRimBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="BoxShadow" Value="0 16 36 -10 #223A2414, 0 4 12 -4 #143A2414" />
+  </Style>
+
+  <!-- Double-Bezel Concentric Inner Paper Core (26 - 5 = 21) -->
+  <Style Selector="Border.bezel-core">
+    <Setter Property="CornerRadius" Value="21" />
+    <Setter Property="Background" Value="{StaticResource CardCoreBrush}" />
+    <Setter Property="BorderBrush" Value="#FFFFFFFF" />
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
+
+  <!-- Fluid Island Floating Top Navigation Bar -->
+  <Style Selector="Border.fluid-island">
+    <Setter Property="CornerRadius" Value="999" />
+    <Setter Property="Padding" Value="6" />
+    <Setter Property="Background" Value="#E8EFE5D6" />
+    <Setter Property="BorderBrush" Value="#DFD1BC" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="BoxShadow" Value="0 14 32 -8 #263A2414, 0 3 10 -2 #163A2414" />
+  </Style>
+
+  <Style Selector="Border.fluid-island-core">
+    <Setter Property="CornerRadius" Value="999" />
+    <Setter Property="Padding" Value="14,7" />
+    <Setter Property="Background" Value="#F7FFFDF8" />
+    <Setter Property="BorderBrush" Value="#FFFFFFFF" />
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
+
+  <!-- Button-in-Button Primary CTA with Spring Micro-Physics -->
+  <Style Selector="Button.cta-primary">
+    <Setter Property="Background" Value="{StaticResource AccentTerracottaBrush}" />
+    <Setter Property="Foreground" Value="#FFFDF8" />
+    <Setter Property="CornerRadius" Value="999" />
+    <Setter Property="Padding" Value="22,9,9,9" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="RenderTransform" Value="scale(1)" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.28" Easing="0.32,0.72,0,1" />
+        <BrushTransition Property="Background" Duration="0:0:0.24" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="Button.cta-primary:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="#D64933" />
+  </Style>
+  <Style Selector="Button.cta-primary:pointerover">
+    <Setter Property="RenderTransform" Value="translateY(-1.5px)" />
+  </Style>
+  <Style Selector="Button.cta-primary:pressed">
+    <Setter Property="RenderTransform" Value="scale(0.97)" />
+  </Style>
+
+  <!-- Button-in-Button Emerald Secondary Action -->
+  <Style Selector="Button.cta-emerald">
+    <Setter Property="Background" Value="{StaticResource AccentPandanBrush}" />
+    <Setter Property="Foreground" Value="#FFFDF8" />
+    <Setter Property="CornerRadius" Value="999" />
+    <Setter Property="Padding" Value="18,8,8,8" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="RenderTransform" Value="scale(1)" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.28" Easing="0.32,0.72,0,1" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="Button.cta-emerald:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="#16835F" />
+  </Style>
+  <Style Selector="Button.cta-emerald:pressed">
+    <Setter Property="RenderTransform" Value="scale(0.97)" />
+  </Style>
+
+  <!-- Tactile Warm Pill Button (Nav & Sub-options) -->
+  <Style Selector="Button.pill-soft">
+    <Setter Property="Background" Value="#F4EDE2" />
+    <Setter Property="Foreground" Value="{StaticResource InkPrimaryBrush}" />
+    <Setter Property="CornerRadius" Value="999" />
+    <Setter Property="Padding" Value="14,7" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="FontSize" Value="12.5" />
+    <Setter Property="BorderBrush" Value="#E3D6C3" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="RenderTransform" Value="scale(1)" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.22" Easing="0.32,0.72,0,1" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="Button.pill-soft:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="#EBE0CF" />
+  </Style>
+  <Style Selector="Button.pill-soft:pressed">
+    <Setter Property="RenderTransform" Value="scale(0.96)" />
+  </Style>
+
+  <Style Selector="Button.pill-active">
+    <Setter Property="Background" Value="{StaticResource InkPrimaryBrush}" />
+    <Setter Property="Foreground" Value="#FFFDF8" />
+    <Setter Property="CornerRadius" Value="999" />
+    <Setter Property="Padding" Value="14,7" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="FontSize" Value="12.5" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Cursor" Value="Hand" />
+  </Style>
+  <Style Selector="Button.pill-active:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="#3A2D23" />
+  </Style>
+  <Style Selector="Button.pill-active TextBlock">
+    <Setter Property="Foreground" Value="#FFFDF8" />
+  </Style>
+  <Style Selector="Button.pill-active PathIcon">
+    <Setter Property="Foreground" Value="#FFFDF8" />
+  </Style>
+  <Style Selector="Button.cta-primary TextBlock">
+    <Setter Property="Foreground" Value="#FFFDF8" />
+  </Style>
+  <Style Selector="Button.cta-emerald TextBlock">
+    <Setter Property="Foreground" Value="#FFFDF8" />
+  </Style>
+
+  <!-- Left Studio Drawer Item -->
+  <Style Selector="Button.studio-tile">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{StaticResource InkPrimaryBrush}" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Left" />
+    <Setter Property="CornerRadius" Value="14" />
+    <Setter Property="Padding" Value="10,8" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="RenderTransform" Value="translateX(0px)" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.24" Easing="0.32,0.72,0,1" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="Button.studio-tile:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="#F3EAE0" />
+  </Style>
+  <Style Selector="Button.studio-tile:pointerover">
+    <Setter Property="RenderTransform" Value="translateX(3px)" />
+  </Style>
+  <Style Selector="Button.studio-tile.selected">
+    <Setter Property="Background" Value="#FFF3E0" />
+    <Setter Property="BorderBrush" Value="#F4A226" />
+    <Setter Property="BorderThickness" Value="1.5" />
+  </Style>
+
+  <!-- Color Swatch Circle -->
+  <Style Selector="Button.swatch-btn">
+    <Setter Property="Width" Value="28" />
+    <Setter Property="Height" Value="28" />
+    <Setter Property="CornerRadius" Value="999" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="BorderBrush" Value="#FFFDF8" />
+    <Setter Property="BorderThickness" Value="2.5" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="RenderTransform" Value="scale(1)" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.2" Easing="0.32,0.72,0,1" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="Button.swatch-btn:pointerover">
+    <Setter Property="RenderTransform" Value="scale(1.16)" />
+  </Style>
+  <Style Selector="Button.swatch-btn.selected">
+    <Setter Property="BorderBrush" Value="#231B15" />
+    <Setter Property="BorderThickness" Value="3" />
+    <Setter Property="RenderTransform" Value="scale(1.15)" />
+  </Style>
+</Styles>

@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>Kreasiku.Core</AssemblyName>
+    <RootNamespace>Kreasiku.Core</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Blitz.Net" Version="1.0.0" />
+    <PackageReference Include="Blitz.Net.Audio" Version="1.0.0" />
+  </ItemGroup>
+</Project>

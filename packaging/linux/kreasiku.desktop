@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Kreasiku: Dunia Imajinasi Anak Nusantara
+Comment=15 studio kreatif anak Nusantara — Dibuat oleh Ariana Mischa Fadhila dari Syubadubin Studios
+Exec=~/.local/share/kreasiku/Kreasiku
+Icon=kreasiku
+Terminal=false
+Type=Application
+Categories=Education;Game;Art;KidsGame;
+StartupNotify=true

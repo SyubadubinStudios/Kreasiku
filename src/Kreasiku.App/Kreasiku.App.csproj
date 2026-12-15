@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>Kreasiku</AssemblyName>
+    <RootNamespace>Kreasiku.App</RootNamespace>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>..\Kreasiku.UI\Assets\Art\kreasiku.ico</ApplicationIcon>
+    <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Kreasiku.UI\Kreasiku.UI.csproj" />
+    <PackageReference Include="Blitz.Net.Avalonia" Version="1.0.0" />
+    <PackageReference Include="Blitz.Net.Audio.OpenAL" Version="1.0.0" />
+  </ItemGroup>
+</Project>

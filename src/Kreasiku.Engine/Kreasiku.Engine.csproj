@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>Kreasiku.Engine</AssemblyName>
+    <RootNamespace>Kreasiku.Engine</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Kreasiku.Core\Kreasiku.Core.csproj" />
+    <PackageReference Include="Blitz.Net" Version="1.0.0" />
+  </ItemGroup>
+</Project>

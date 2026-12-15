@@ -1,0 +1,73 @@
+{
+  "frames": 8,
+  "source": "C:\\Users\\mifma\\AppData\\Local\\Temp\\kreasiku_spritegen\\jaka\\in",
+  "config": {
+    "mode": "smooth",
+    "depth": 0.018,
+    "depth_x": 0.025,
+    "breaths": 1,
+    "breath_peaks": null,
+    "chest_y": 0.31,
+    "chest_rx": 0.83,
+    "chest_ry": 0.28,
+    "shoulder": 0.5,
+    "shoulder_lag": 0.08,
+    "chest_tilt": 0.0,
+    "chest_bias": 0.0,
+    "chest_dir": 0.0,
+    "chest_x": 0.0,
+    "chest_bias_y": 0.0,
+    "chest_flat": 0.0,
+    "inhale": 0.4,
+    "start_cell": 0,
+    "loop_cells": null,
+    "rigid_row": null,
+    "axis_x": null,
+    "torso_half": null,
+    "anatomy": null
+  },
+  "phases": [
+    0.0,
+    0.125,
+    0.25,
+    0.375,
+    0.5,
+    0.625,
+    0.75,
+    0.875
+  ],
+  "resolved": {
+    "anatomy": {
+      "width": 174,
+      "height": 244,
+      "axis_x": 67,
+      "neck_row": 60,
+      "neck_source": "bottleneck",
+      "rigid_row": 60,
+      "rigid_source": "neck",
+      "basis_row": 60,
+      "torso_half": 26,
+      "max_half": 106,
+      "torso_source": "auto",
+      "face": null,
+      "warnings": [
+        "face-absent: 대칭 눈쌍을 못 찾아 목만으로 경계를 정했다"
+      ]
+    },
+    "matches_sidecar": true,
+    "sidecar_drift": null,
+    "warnings": [
+      "face-absent: 대칭 눈쌍을 못 찾아 목만으로 경계를 정했다"
+    ]
+  },
+  "range": {
+    "width": [
+      0.0,
+      0.025
+    ],
+    "height": [
+      0.0,
+      0.018
+    ]
+  }
+}

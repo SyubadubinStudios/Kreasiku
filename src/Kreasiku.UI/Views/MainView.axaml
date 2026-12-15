@@ -1,0 +1,498 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:blitz="clr-namespace:Blitz.Net.Avalonia;assembly=Blitz.Net.Avalonia"
+             x:Class="Kreasiku.UI.Views.MainView"
+             Background="#FDFBF5">
+
+  <Grid>
+    <!-- Warm Sunlit Ambient Radial Paper Backdrop -->
+    <Border IsHitTestVisible="False">
+      <Border.Background>
+        <RadialGradientBrush Center="0.22,0.14" GradientOrigin="0.22,0.14" RadiusX="0.9" RadiusY="0.9">
+          <GradientStop Color="#FFFDF7" Offset="0" />
+          <GradientStop Color="#FAF3E6" Offset="0.58" />
+          <GradientStop Color="#F3E9D8" Offset="1" />
+        </RadialGradientBrush>
+      </Border.Background>
+    </Border>
+
+    <!-- ================================================================ -->
+    <!-- LAYER 1: MAIN WORKSPACE (Fluid Island + Bento Drawer + BlitzView) -->
+    <!-- ================================================================ -->
+    <Grid RowDefinitions="Auto,*" Margin="14,10,14,12">
+
+      <!-- FLOATING FLUID ISLAND TOP NAVIGATION -->
+      <Border Grid.Row="0" Classes="fluid-island" HorizontalAlignment="Stretch" Margin="0,0,0,10">
+        <Border Classes="fluid-island-core">
+          <Grid ColumnDefinitions="Auto,*,Auto">
+
+            <!-- Brand Signature (Left) -->
+            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+              <Button x:Name="BtnToggleDrawer" Classes="pill-soft" Padding="9,6" Click="OnToggleDrawerClick" ToolTip.Tip="Studio List">
+                <PathIcon Width="15" Height="15" Data="M3 6H21M3 12H21M3 18H21" />
+              </Button>
+              <Button x:Name="BtnBrandHome" Background="Transparent" BorderThickness="0" Padding="2" Cursor="Hand" Click="OnBrandHomeClick">
+                <StackPanel Orientation="Horizontal" Spacing="9" VerticalAlignment="Center">
+                  <Border Width="34" Height="34" CornerRadius="12" Background="#E55A43">
+                    <PathIcon Width="18" Height="18" Foreground="#FFFDF8"
+                              Data="M12 2L14.8 8.5L22 9.3L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.3L9.2 8.5L12 2Z" />
+                  </Border>
+                  <StackPanel VerticalAlignment="Center" Spacing="-2">
+                    <TextBlock Text="Kreasiku" Classes="display" FontSize="19" />
+                    <TextBlock x:Name="TxtBrandSub" Text="Syubadubin Studios" FontSize="9.5" FontWeight="SemiBold" Foreground="#948477" />
+                  </StackPanel>
+                </StackPanel>
+              </Button>
+            </StackPanel>
+
+            <!-- Primary Segmented World Navigation (Center) -->
+            <ScrollViewer Grid.Column="1" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled" HorizontalAlignment="Center">
+              <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                <Button x:Name="BtnNavWorld" Classes="pill-active" Click="OnNavWorldClick">
+                  <StackPanel Orientation="Horizontal" Spacing="6">
+                    <PathIcon Width="13" Height="13" Data="M3 9L12 2L21 9V20A2 2 0 0 1 19 22H5A2 2 0 0 1 3 20V9Z" />
+                    <TextBlock x:Name="LblNavWorld" Text="Kampung Pelangi" VerticalAlignment="Center" />
+                  </StackPanel>
+                </Button>
+                <Button x:Name="BtnNavPlayground" Classes="pill-soft" Click="OnNavPlaygroundClick">
+                  <StackPanel Orientation="Horizontal" Spacing="6">
+                    <PathIcon Width="13" Height="13" Data="M12 3L15 9L21 10L16.5 14.5L17.5 21L12 18L6.5 21L7.5 14.5L3 10L9 9L12 3Z" />
+                    <TextBlock x:Name="LblNavPlayground" Text="Taman Main" VerticalAlignment="Center" />
+                  </StackPanel>
+                </Button>
+                <Button x:Name="BtnNavGallery" Classes="pill-soft" Click="OnNavGalleryClick">
+                  <StackPanel Orientation="Horizontal" Spacing="6">
+                    <PathIcon Width="13" Height="13" Data="M4 5H20V19H4V5ZM7 15L10.5 11L13.5 14.5L16 11.5L19 15" />
+                    <TextBlock x:Name="LblNavGallery" Text="Galeri Karya" VerticalAlignment="Center" />
+                  </StackPanel>
+                </Button>
+                <Button x:Name="BtnNavCredits" Classes="pill-soft" Click="OnNavCreditsClick">
+                  <StackPanel Orientation="Horizontal" Spacing="6">
+                    <PathIcon Width="13" Height="13" Data="M12 21.35L10.55 20.03C5.4 15.36 2 12.28 2 8.5C2 5.42 4.42 3 7.5 3C9.24 3 10.91 3.81 12 5.09C13.09 3.81 14.76 3 16.5 3C19.58 3 22 5.42 22 8.5C22 12.28 18.6 15.36 13.45 20.04L12 21.35Z" />
+                    <TextBlock x:Name="LblNavCredits" Text="Kredit" VerticalAlignment="Center" />
+                  </StackPanel>
+                </Button>
+              </StackPanel>
+            </ScrollViewer>
+
+            <!-- Utility Pills (Right: Stars, Language, Sound, Parent Gate) -->
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+              <Border CornerRadius="999" Background="#FEF5E4" BorderBrush="#F4D392" BorderThickness="1" Padding="10,5">
+                <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                  <PathIcon Width="13" Height="13" Foreground="#D97706"
+                            Data="M12 2L14.8 8.5L22 9.3L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.3L9.2 8.5L12 2Z" />
+                  <TextBlock x:Name="TxtStarsCount" Text="0" Classes="mono" FontSize="12.5" Foreground="#9A5B25" />
+                </StackPanel>
+              </Border>
+
+              <Button x:Name="BtnLangToggle" Classes="pill-soft" Padding="10,6" Click="OnToggleLanguageClick">
+                <TextBlock x:Name="TxtLangBadge" Text="ID" Classes="mono" FontSize="11.5" />
+              </Button>
+
+              <Button x:Name="BtnAudioToggle" Classes="pill-soft" Padding="9,6" Click="OnToggleAudioClick">
+                <PathIcon x:Name="IconAudio" Width="14" Height="14"
+                          Data="M11 5L6 9H2V15H6L11 19V5ZM15.5 8.5C16.8 9.8 16.8 14.2 15.5 15.5M18.5 5.5C21.2 8.2 21.2 15.8 18.5 18.5" />
+              </Button>
+
+              <Button x:Name="BtnParentGate" Classes="pill-soft" Padding="11,6" Click="OnOpenParentGateClick">
+                <StackPanel Orientation="Horizontal" Spacing="5">
+                  <PathIcon Width="13" Height="13" Data="M12 2L4 5V11C4 16.55 7.4 21.74 12 23C16.6 21.74 20 16.55 20 11V5L12 2Z" />
+                  <TextBlock x:Name="LblNavParent" Text="Orang Tua" FontSize="11.5" VerticalAlignment="Center" />
+                </StackPanel>
+              </Button>
+            </StackPanel>
+          </Grid>
+        </Border>
+      </Border>
+
+      <!-- MAIN ASYMMETRIC BENTO CONTENT -->
+      <Grid Grid.Row="1" ColumnDefinitions="Auto,*">
+
+        <!-- LEFT DOUBLE-BEZEL STUDIO PALETTE DRAWER (Collapsible for Mobile/Tablet!) -->
+        <Border x:Name="StudioDrawerContainer" Grid.Column="0" Width="228" Classes="bezel-outer" Margin="0,0,12,0">
+          <Border Classes="bezel-core" Padding="10,12">
+            <Grid RowDefinitions="Auto,*,Auto">
+              <StackPanel Grid.Row="0" Margin="6,0,6,8" Spacing="1">
+                <TextBlock x:Name="LblDrawerEyebrow" Text="KAMPUNG PELANGI" Classes="eyebrow" />
+                <TextBlock x:Name="LblDrawerTitle" Text="15 Studio Kreatif" Classes="display" FontSize="16" />
+              </StackPanel>
+
+              <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel x:Name="StudioDrawerList" Spacing="2" Margin="0,0,2,0" />
+              </ScrollViewer>
+
+              <!-- Compact Creator Credit Footer inside Drawer -->
+              <Border Grid.Row="2" Margin="2,8,2,0" Padding="9,8" CornerRadius="13" Background="#FAF3E6" BorderBrush="#E8DBC8" BorderThickness="1">
+                <StackPanel Spacing="1">
+                  <TextBlock Text="SYUBADUBIN STUDIOS" FontSize="9" FontWeight="Bold" LetterSpacing="1.1" Foreground="#9A5B25" />
+                  <TextBlock x:Name="TxtDrawerCredit" Text="Ariana Mischa Fadhila" FontSize="11.5" FontWeight="SemiBold" Foreground="#231B15" TextWrapping="Wrap" />
+                </StackPanel>
+              </Border>
+            </Grid>
+          </Border>
+        </Border>
+
+        <!-- RIGHT COLUMN: LIVE BLITZ.NET STAGE + CONTEXTUAL TACTILE TOOL DOCK -->
+        <Grid Grid.Column="1" RowDefinitions="*,Auto">
+
+          <!-- DOUBLE-BEZEL LIVE BLITZ.NET 60FPS GAME STAGE -->
+          <Border Grid.Row="0" Classes="bezel-outer">
+            <Border Classes="bezel-core" ClipToBounds="True">
+              <Grid>
+                <blitz:BlitzView x:Name="GameViewport"
+                                 ScaleMode="Stretch"
+                                 HorizontalAlignment="Stretch"
+                                 VerticalAlignment="Stretch" />
+
+                <!-- Floating Top-Left Active Studio Banner -->
+                <Border HorizontalAlignment="Left" VerticalAlignment="Top" Margin="14,12"
+                        CornerRadius="16" Padding="12,8" Background="#EAFFFDF8"
+                        BorderBrush="#E5D7C3" BorderThickness="1"
+                        BoxShadow="0 10 24 -6 #243A2414" IsHitTestVisible="False">
+                  <StackPanel Spacing="1">
+                    <StackPanel Orientation="Horizontal" Spacing="7" VerticalAlignment="Center">
+                      <Border x:Name="StudioAccentDot" Width="9" Height="9" CornerRadius="999" Background="#E55A43" />
+                      <TextBlock x:Name="TxtActiveStudioTitle" Text="Kampung Pelangi" Classes="display" FontSize="15" />
+                    </StackPanel>
+                    <TextBlock x:Name="TxtActiveStudioSub" Text="Pilih rumah studio mana saja!" FontSize="11" Foreground="#64564A" />
+                  </StackPanel>
+                </Border>
+
+                <!-- Floating Top-Right Toast Feedback Pill -->
+                <Border x:Name="ToastBanner" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="14,12"
+                        CornerRadius="999" Padding="14,8" Background="#1D9A72" IsVisible="False"
+                        BoxShadow="0 10 24 -6 #331D9A72">
+                  <TextBlock x:Name="TxtToastMessage" Text="Tersimpan!" Foreground="#FFFDF8" FontWeight="SemiBold" FontSize="12" />
+                </Border>
+
+                <!-- Floating Bottom-Left Companion Guide Bubble -->
+                <Border x:Name="CompanionBubble" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="14,0,14,12"
+                        MaxWidth="420" CornerRadius="20" Padding="7,7,14,7" Background="#F0FFFDF8"
+                        BorderBrush="#E5D7C3" BorderThickness="1"
+                        BoxShadow="0 12 28 -8 #283A2414">
+                  <Grid ColumnDefinitions="Auto,*">
+                    <Border Grid.Column="0" Width="44" Height="44" CornerRadius="14" Background="#FEF5E4" BorderBrush="#F4D392" BorderThickness="1" ClipToBounds="True">
+                      <Image x:Name="ImgCompanionAvatar" Stretch="Uniform" Margin="2" />
+                    </Border>
+                    <StackPanel Grid.Column="1" Margin="9,0,0,0" VerticalAlignment="Center" Spacing="1">
+                      <StackPanel Orientation="Horizontal" Spacing="6">
+                        <TextBlock x:Name="TxtCompanionName" Text="Kiki" FontWeight="Bold" FontSize="12" Foreground="#E55A43" />
+                        <TextBlock x:Name="TxtCompanionRole" Text="Seniman Cilik" FontSize="10.5" Foreground="#948477" />
+                      </StackPanel>
+                      <TextBlock x:Name="TxtCompanionTip" Text="Ayo berkreasi!" FontSize="11.5" Foreground="#231B15" TextWrapping="Wrap" />
+                    </StackPanel>
+                  </Grid>
+                </Border>
+              </Grid>
+            </Border>
+          </Border>
+
+          <!-- BOTTOM DOUBLE-BEZEL CONTEXTUAL STUDIO TOOL DOCK -->
+          <Border Grid.Row="1" Classes="bezel-outer" Margin="0,10,0,0">
+            <Border Classes="bezel-core" Padding="12,9">
+              <Grid RowDefinitions="Auto,Auto">
+
+                <!-- Row 1: Studio Sub-Options + Primary Magic Action + Save Button -->
+                <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+                  <ScrollViewer Grid.Column="0" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled">
+                    <StackPanel x:Name="SubOptionBar" Orientation="Horizontal" Spacing="5" VerticalAlignment="Center" />
+                  </ScrollViewer>
+
+                  <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="7" Margin="10,0,0,0" VerticalAlignment="Center">
+                    <Button x:Name="BtnUndo" Classes="pill-soft" Padding="10,6" Click="OnUndoClick">
+                      <TextBlock x:Name="LblUndo" Text="Urungkan" FontSize="11.5" />
+                    </Button>
+                    <Button x:Name="BtnClear" Classes="pill-soft" Padding="10,6" Click="OnClearClick">
+                      <TextBlock x:Name="LblClear" Text="Bersihkan" FontSize="11.5" />
+                    </Button>
+
+                    <Button x:Name="BtnPrimaryAction" Classes="cta-emerald" Click="OnPrimaryActionClick">
+                      <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                        <TextBlock x:Name="LblPrimaryAction" Text="Hidupkan Karya!" VerticalAlignment="Center" />
+                        <Border Width="24" Height="24" CornerRadius="999" Background="#28FFFFFF">
+                          <PathIcon Width="12" Height="12" Foreground="#FFFDF8"
+                                    Data="M12 2L14.8 8.5L22 9.3L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.3L9.2 8.5L12 2Z" />
+                        </Border>
+                      </StackPanel>
+                    </Button>
+
+                    <Button x:Name="BtnSaveCreation" Classes="cta-primary" Click="OnSaveCreationClick">
+                      <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                        <TextBlock x:Name="LblSaveCreation" Text="Simpan Karya" VerticalAlignment="Center" />
+                        <Border Width="24" Height="24" CornerRadius="999" Background="#28FFFFFF">
+                          <PathIcon Width="12" Height="12" Foreground="#FFFDF8"
+                                    Data="M5 13L9 17L19 7" />
+                        </Border>
+                      </StackPanel>
+                    </Button>
+                  </StackPanel>
+                </Grid>
+
+                <!-- Row 2: Nusantara Color Palette Swatches + Brush Pills + Brush Size -->
+                <Grid x:Name="PaletteAndBrushRow" Grid.Row="1" ColumnDefinitions="Auto,*,Auto" Margin="0,8,0,0">
+                  <StackPanel x:Name="ColorSwatchBar" Grid.Column="0" Orientation="Horizontal" Spacing="5" VerticalAlignment="Center" />
+                  <ScrollViewer Grid.Column="1" Margin="10,0" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled">
+                    <StackPanel x:Name="BrushToolBar" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center" />
+                  </ScrollViewer>
+                  <StackPanel x:Name="BrushSizePanel" Grid.Column="2" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                    <TextBlock x:Name="LblBrushSize" Text="Ukuran" FontSize="11" FontWeight="SemiBold" Foreground="#64564A" VerticalAlignment="Center" />
+                    <Slider x:Name="SliderBrushSize" Minimum="4" Maximum="30" Value="12" Width="84" VerticalAlignment="Center" ValueChanged="OnBrushSizeChanged" />
+                  </StackPanel>
+                </Grid>
+              </Grid>
+            </Border>
+          </Border>
+        </Grid>
+      </Grid>
+    </Grid>
+
+    <!-- ================================================================ -->
+    <!-- LAYER 2: EDITORIAL SPLIT HERO SPLASH OVERLAY                     -->
+    <!-- ================================================================ -->
+    <Grid x:Name="SplashOverlay" IsVisible="True">
+      <Grid.Background>
+        <RadialGradientBrush Center="0.22,0.18" GradientOrigin="0.22,0.18" RadiusX="0.95" RadiusY="0.95">
+          <GradientStop Color="#FFFDF7" Offset="0" />
+          <GradientStop Color="#FAF3E6" Offset="0.62" />
+          <GradientStop Color="#F2E7D5" Offset="1" />
+        </RadialGradientBrush>
+      </Grid.Background>
+
+      <Grid Margin="34,24" ColumnDefinitions="46*,54*" MaxWidth="1360">
+        <!-- Left Editorial Typography & Tactile Action Column -->
+        <StackPanel Grid.Column="0" VerticalAlignment="Center" Spacing="16" Margin="0,0,28,0">
+          <Border HorizontalAlignment="Left" CornerRadius="999" Background="#FDECE8" BorderBrush="#F5C3B8" BorderThickness="1" Padding="13,5">
+            <TextBlock x:Name="TxtSplashEyebrow" Text="DUNIA IMAJINASI ANAK NUSANTARA" Classes="eyebrow" />
+          </Border>
+
+          <StackPanel Spacing="4">
+            <TextBlock Text="Kreasiku" Classes="display" FontSize="56" LineHeight="58" LetterSpacing="-1" />
+            <TextBlock x:Name="TxtSplashTagline" Text="Imajinasi Tanpa Batas, Kreasi Penuh Warna!" Classes="display" FontSize="22" Foreground="#E55A43" TextWrapping="Wrap" />
+          </StackPanel>
+
+          <TextBlock x:Name="TxtSplashDesc"
+                     Text="Satu desa penuh warna tempat setiap anak bebas melukis, membatik, bermain congklak, merakit mainan, dan mencipta musik Nusantara."
+                     FontSize="14.5" LineHeight="22" Foreground="#5C4E42" TextWrapping="Wrap" MaxWidth="500" HorizontalAlignment="Left" />
+
+          <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,4,0,0">
+            <Button x:Name="BtnSplashEnter" Classes="cta-primary" Padding="22,10,10,10" FontSize="14.5" Click="OnSplashEnterClick">
+              <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                <TextBlock x:Name="LblSplashEnter" Text="Jelajahi Kampung Pelangi" VerticalAlignment="Center" />
+                <Border Width="30" Height="30" CornerRadius="999" Background="#2BFFFFFF">
+                  <PathIcon Width="15" Height="15" Foreground="#FFFDF8" Data="M5 12H19M13 6L19 12L13 18" />
+                </Border>
+              </StackPanel>
+            </Button>
+
+            <Button x:Name="BtnSplashQuickDraw" Classes="pill-soft" Padding="18,11" FontSize="13.5" Click="OnSplashQuickDrawClick">
+              <TextBlock x:Name="LblSplashQuickDraw" Text="Langsung Menggambar" />
+            </Button>
+          </StackPanel>
+
+          <WrapPanel Orientation="Horizontal">
+            <Border CornerRadius="999" Background="#E6F6F0" Padding="11,5" Margin="0,0,7,7">
+              <TextBlock Text="15 Studio Terbuka Bebas" x:Name="TxtBadge15" FontSize="11.5" FontWeight="SemiBold" Foreground="#146E51" />
+            </Border>
+            <Border CornerRadius="999" Background="#FEF5E4" Padding="11,5" Margin="0,0,7,7">
+              <TextBlock Text="100% Offline &amp; Aman Anak" x:Name="TxtBadgeSafe" FontSize="11.5" FontWeight="SemiBold" Foreground="#9A5B25" />
+            </Border>
+            <Button Classes="pill-soft" Padding="11,5" Margin="0,0,7,7" Click="OnToggleLanguageClick">
+              <TextBlock x:Name="TxtSplashLang" Text="Bahasa: ID / EN" FontSize="11.5" FontWeight="SemiBold" />
+            </Button>
+          </WrapPanel>
+
+          <Border Classes="bezel-outer" Margin="0,4,0,0" HorizontalAlignment="Left" MaxWidth="500">
+            <Border Classes="bezel-core" Padding="14,10">
+              <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Grid.Column="0" Spacing="2">
+                  <TextBlock Text="SYUBADUBIN STUDIOS · 2026" Classes="eyebrow" Foreground="#9A5B25" />
+                  <TextBlock x:Name="TxtSplashCredit" Text="Dibuat oleh Ariana Mischa Fadhila dari Syubadubin Studios" FontSize="13" FontWeight="Bold" TextWrapping="Wrap" />
+                </StackPanel>
+                <Button Grid.Column="1" Margin="12,0,0,0" Classes="pill-soft" VerticalAlignment="Center" Click="OnSplashCreditsClick">
+                  <TextBlock x:Name="LblSplashCredits" Text="Kredit" FontSize="11.5" />
+                </Button>
+              </Grid>
+            </Border>
+          </Border>
+        </StackPanel>
+
+        <!-- Right Double-Bezel Hero Art Showcase + Floating Mascots -->
+        <Grid Grid.Column="1" VerticalAlignment="Center">
+          <Border Classes="bezel-outer" Padding="7" CornerRadius="30">
+            <Border Classes="bezel-core" CornerRadius="23" ClipToBounds="True">
+              <Grid MinHeight="420" MaxHeight="560">
+                <Image x:Name="ImgHeroSplash" Stretch="UniformToFill" />
+
+                <Border VerticalAlignment="Bottom" Height="130">
+                  <Border.Background>
+                    <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                      <GradientStop Color="#00231B15" Offset="0" />
+                      <GradientStop Color="#AA231B15" Offset="1" />
+                    </LinearGradientBrush>
+                  </Border.Background>
+                </Border>
+
+                <StackPanel VerticalAlignment="Bottom" Margin="16" Orientation="Horizontal" Spacing="9">
+                  <Border Width="56" Height="56" CornerRadius="18" Background="#F5FFFDF8" BorderBrush="#F4A226" BorderThickness="2" Padding="2">
+                    <Image x:Name="ImgHeroKiki" Stretch="Uniform" />
+                  </Border>
+                  <Border Width="56" Height="56" CornerRadius="18" Background="#F5FFFDF8" BorderBrush="#1D9A72" BorderThickness="2" Padding="2">
+                    <Image x:Name="ImgHeroBimo" Stretch="Uniform" />
+                  </Border>
+                  <Border Width="56" Height="56" CornerRadius="18" Background="#F5FFFDF8" BorderBrush="#E85583" BorderThickness="2" Padding="2">
+                    <Image x:Name="ImgHeroNaya" Stretch="Uniform" />
+                  </Border>
+                  <Border Width="56" Height="56" CornerRadius="18" Background="#F5FFFDF8" BorderBrush="#16A34A" BorderThickness="2" Padding="2">
+                    <Image x:Name="ImgHeroLala" Stretch="Uniform" />
+                  </Border>
+                  <Border Width="56" Height="56" CornerRadius="18" Background="#F5FFFDF8" BorderBrush="#2A82D9" BorderThickness="2" Padding="2">
+                    <Image x:Name="ImgHeroJaka" Stretch="Uniform" />
+                  </Border>
+                </StackPanel>
+              </Grid>
+            </Border>
+          </Border>
+        </Grid>
+      </Grid>
+    </Grid>
+
+    <!-- ================================================================ -->
+    <!-- LAYER 3: GALERI KARYA, ACHIEVEMENTS & CROSS-GAME BRIDGE OVERLAY  -->
+    <!-- ================================================================ -->
+    <Grid x:Name="GalleryOverlay" Background="#88231B15" IsVisible="False">
+      <Border Classes="bezel-outer" MaxWidth="1120" MaxHeight="720" Margin="28" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+        <Border Classes="bezel-core" Padding="22,18">
+          <Grid RowDefinitions="Auto,Auto,*">
+            <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,14">
+              <StackPanel Spacing="2">
+                <TextBlock x:Name="TxtGalleryEyebrow" Text="BUKU AJAIB KREASI &amp; JEMBATAN LINTAS-GAME" Classes="eyebrow" />
+                <TextBlock x:Name="TxtGalleryTitle" Text="Galeri Karya Kampung Pelangi" Classes="display" FontSize="26" />
+              </StackPanel>
+              <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="9" VerticalAlignment="Center">
+                <Border CornerRadius="999" Background="#FEF5E4" BorderBrush="#F4D392" BorderThickness="1" Padding="13,6">
+                  <TextBlock x:Name="TxtGalleryStars" Text="0 Bintang Kreasi" Classes="mono" FontSize="12.5" Foreground="#9A5B25" />
+                </Border>
+                <Button Classes="pill-active" Click="OnCloseGalleryClick">
+                  <TextBlock x:Name="LblGalleryClose" Text="Tutup" />
+                </Button>
+              </StackPanel>
+            </Grid>
+
+            <Border Grid.Row="1" CornerRadius="16" Background="#FAF3E6" BorderBrush="#E8DBC8" BorderThickness="1" Padding="12,10" Margin="0,0,0,14">
+              <StackPanel Spacing="6">
+                <TextBlock x:Name="TxtAchievementsHeader" Text="Lencana Penghargaan" FontWeight="Bold" FontSize="12.5" Foreground="#64564A" />
+                <WrapPanel x:Name="AchievementBadgePanel" Orientation="Horizontal" />
+              </StackPanel>
+            </Border>
+
+            <Grid Grid.Row="2">
+              <ScrollViewer x:Name="GalleryScroll" VerticalScrollBarVisibility="Auto">
+                <WrapPanel x:Name="CreationCardsPanel" Orientation="Horizontal" />
+              </ScrollViewer>
+
+              <Border x:Name="GalleryEmptyState" IsVisible="False" CornerRadius="20" Background="#FAF3E6" Padding="30"
+                      HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="520">
+                <StackPanel Spacing="10" HorizontalAlignment="Center">
+                  <TextBlock x:Name="TxtEmptyTitle" Text="Galeri karyamu masih menanti mahakarya pertama" Classes="display" FontSize="20" TextAlignment="Center" TextWrapping="Wrap" />
+                  <TextBlock x:Name="TxtEmptyDesc" Text="Coba menggambar di Rumah Lukis, membatik di Sanggar Budaya, atau mencipta lagu di Rumah Musik lalu tekan Simpan Karya."
+                             FontSize="13.5" Foreground="#64564A" TextAlignment="Center" TextWrapping="Wrap" />
+                  <Button Classes="cta-primary" HorizontalAlignment="Center" Margin="0,4,0,0" Click="OnEmptyOpenDrawingClick">
+                    <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                      <TextBlock x:Name="LblEmptyCta" Text="Buka Rumah Lukis" VerticalAlignment="Center" />
+                      <Border Width="24" Height="24" CornerRadius="999" Background="#28FFFFFF">
+                        <PathIcon Width="12" Height="12" Foreground="#FFFDF8" Data="M5 12H19M13 6L19 12L13 18" />
+                      </Border>
+                    </StackPanel>
+                  </Button>
+                </StackPanel>
+              </Border>
+            </Grid>
+          </Grid>
+        </Border>
+      </Border>
+    </Grid>
+
+    <!-- ================================================================ -->
+    <!-- LAYER 4: PARENT GATE & SAFETY DASHBOARD MODAL                    -->
+    <!-- ================================================================ -->
+    <Grid x:Name="ParentOverlay" Background="#88231B15" IsVisible="False">
+      <Border Classes="bezel-outer" MaxWidth="540" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="20">
+        <Border Classes="bezel-core" Padding="24,20">
+          <StackPanel Spacing="14">
+            <StackPanel x:Name="ParentGatePanel" Spacing="12">
+              <TextBlock x:Name="TxtGateEyebrow" Text="KEAMANAN KELUARGA" Classes="eyebrow" />
+              <TextBlock x:Name="TxtGateTitle" Text="Gerbang Orang Tua" Classes="display" FontSize="24" />
+              <TextBlock x:Name="TxtGateDesc" Text="Selesaikan hitungan singkat berikut untuk membuka Pengaturan Orang Tua." FontSize="13" Foreground="#64564A" TextWrapping="Wrap" />
+
+              <Border CornerRadius="14" Background="#FAF3E6" Padding="14,12">
+                <TextBlock x:Name="TxtGateQuestion" Text="6 × 7 = ?" Classes="mono" FontSize="24" HorizontalAlignment="Center" Foreground="#231B15" />
+              </Border>
+
+              <TextBox x:Name="InputGateAnswer" Watermark="Jawaban / Answer..." FontSize="15" CornerRadius="12" Padding="12,9" />
+              <TextBlock x:Name="TxtGateError" Text="" Foreground="#E55A43" FontSize="12" FontWeight="SemiBold" IsVisible="False" />
+
+              <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="9">
+                <Button Classes="pill-soft" Click="OnCloseParentOverlayClick">
+                  <TextBlock x:Name="LblGateCancel" Text="Tutup" />
+                </Button>
+                <Button Classes="cta-primary" Click="OnVerifyParentGateClick">
+                  <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                    <TextBlock x:Name="LblGateUnlock" Text="Buka Pengaturan" VerticalAlignment="Center" />
+                    <Border Width="24" Height="24" CornerRadius="999" Background="#28FFFFFF">
+                      <PathIcon Width="12" Height="12" Foreground="#FFFDF8" Data="M5 12H19M13 6L19 12L13 18" />
+                    </Border>
+                  </StackPanel>
+                </Button>
+              </StackPanel>
+            </StackPanel>
+
+            <StackPanel x:Name="ParentDashPanel" IsVisible="False" Spacing="12">
+              <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Spacing="2">
+                  <TextBlock Text="SYUBADUBIN SAFETY GUARD" Classes="eyebrow" Foreground="#1D9A72" />
+                  <TextBlock x:Name="TxtDashTitle" Text="Dasbor Keamanan Orang Tua" Classes="display" FontSize="22" />
+                </StackPanel>
+                <Button Grid.Column="1" Classes="pill-active" VerticalAlignment="Top" Click="OnCloseParentOverlayClick">
+                  <TextBlock x:Name="LblDashClose" Text="Tutup" />
+                </Button>
+              </Grid>
+
+              <Border CornerRadius="13" Background="#E6F6F0" Padding="11,8">
+                <TextBlock x:Name="TxtDashSafe" Text="100% Offline-First · Tanpa Iklan · Tanpa Chat Publik · Data Lokal Aman"
+                           FontSize="11.5" FontWeight="SemiBold" Foreground="#146E51" TextWrapping="Wrap" />
+              </Border>
+
+              <StackPanel Spacing="5">
+                <TextBlock x:Name="LblDashAge" Text="Filter Tingkat Usia" FontWeight="Bold" FontSize="12.5" />
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <Button x:Name="BtnAge46" Classes="pill-soft" Click="OnSelectAge46Click"><TextBlock Text="4–6" /></Button>
+                  <Button x:Name="BtnAge79" Classes="pill-active" Click="OnSelectAge79Click"><TextBlock Text="7–9" /></Button>
+                  <Button x:Name="BtnAge1012" Classes="pill-soft" Click="OnSelectAge1012Click"><TextBlock Text="10–12" /></Button>
+                </StackPanel>
+              </StackPanel>
+
+              <StackPanel Spacing="3">
+                <TextBlock x:Name="LblDashSfx" Text="Volume Efek Suara" FontWeight="Bold" FontSize="12.5" />
+                <Slider x:Name="SliderSfxVol" Minimum="0" Maximum="100" Value="85" ValueChanged="OnVolumeChanged" />
+              </StackPanel>
+
+              <StackPanel Spacing="3">
+                <TextBlock x:Name="LblDashMusic" Text="Volume Musik &amp; Instrumen" FontWeight="Bold" FontSize="12.5" />
+                <Slider x:Name="SliderMusicVol" Minimum="0" Maximum="100" Value="70" ValueChanged="OnVolumeChanged" />
+              </StackPanel>
+
+              <CheckBox x:Name="ChkAllowExport" IsChecked="True" Content="Izinkan ekspor karya PNG ke folder lokal" Click="OnAllowExportChanged" />
+
+              <Border CornerRadius="13" Background="#FAF3E6" Padding="11,9">
+                <StackPanel Spacing="2">
+                  <TextBlock x:Name="TxtDashCredit" Text="Dibuat oleh Ariana Mischa Fadhila dari Syubadubin Studios" FontWeight="Bold" FontSize="12" />
+                  <TextBlock x:Name="TxtDashStorage" Text="" FontSize="10.5" Foreground="#64564A" TextWrapping="Wrap" />
+                </StackPanel>
+              </Border>
+            </StackPanel>
+          </StackPanel>
+        </Border>
+      </Border>
+    </Grid>
+  </Grid>
+</UserControl>
