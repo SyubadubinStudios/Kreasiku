@@ -8,7 +8,7 @@
     <Company>Syubadubin Studios</Company>
     <Product>Kreasiku: Dunia Imajinasi Anak Nusantara</Product>
     <Copyright>Copyright (c) 2026 Ariana Mischa Fadhila - Syubadubin Studios</Copyright>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
     <Deterministic>true</Deterministic>
   </PropertyGroup>
 </Project>

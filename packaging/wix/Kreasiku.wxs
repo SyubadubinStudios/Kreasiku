@@ -1,7 +1,7 @@
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
   <Package Name="Kreasiku: Dunia Imajinasi Anak Nusantara"
            Manufacturer="Syubadubin Studios (Ariana Mischa Fadhila)"
-           Version="1.0.0.0"
+           Version="1.0.1.0"
            UpgradeCode="8D4E2B1A-9C73-4F26-B5A1-6E12C8F03A77"
            Scope="perUser">
 

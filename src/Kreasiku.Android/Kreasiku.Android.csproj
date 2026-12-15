@@ -7,8 +7,8 @@
     <RootNamespace>Kreasiku.Android</RootNamespace>
     <ApplicationId>com.syubadubinstudios.kreasiku</ApplicationId>
     <ApplicationTitle>Kreasiku</ApplicationTitle>
-    <ApplicationDisplayVersion>1.0.0</ApplicationDisplayVersion>
-    <ApplicationVersion>1</ApplicationVersion>
+    <ApplicationDisplayVersion>1.0.1</ApplicationDisplayVersion>
+    <ApplicationVersion>2</ApplicationVersion>
     <AndroidApplication>true</AndroidApplication>
     <AndroidEnableProfiledAot>false</AndroidEnableProfiledAot>
     <RunAOTCompilation>false</RunAOTCompilation>

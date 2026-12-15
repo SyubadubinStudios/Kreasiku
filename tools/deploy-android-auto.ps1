@@ -35,17 +35,19 @@ for ($attempt = 0; $attempt -lt 30 -and -not $proc.HasExited; $attempt++) {
     $xmlText = (& $adb shell cat /sdcard/kreasiku_ui.xml 2>$null) -join "`n"
     if ([string]::IsNullOrWhiteSpace($xmlText)) { continue }
 
-    # Only tap clickable AND enabled positive confirmation buttons (waits cleanly for OEM security scan to finish!)
+    # Match STRICTLY by affirmative install button text (safe on Huawei EMUI AND Xiaomi/HyperOS!)
     $tapped = $false
     foreach ($node in [regex]::Matches($xmlText, '<node [^>]+>')) {
         $v = $node.Value
-        if ($v -match 'clickable="true"' -and $v -match 'enabled="true"' -and
-            ($v -match 'resource-id="[^"]*(?:button1|hidden_card_install_button_continue|btn_positive|ok_button)[^"]*"' -or
-             $v -match 'text="(?i)(LANJUTKAN|TETAP PASANG|TETAP INSTAL|CONTINUE INSTALLING|CONTINUE|INSTALL ANYWAY|PASANG|ALLOW|INSTALL)"') -and
+        $t = if ($v -match 'text="([^"]*)"') { $Matches[1] } else { "" }
+        $cl = if ($v -match 'clickable="([^"]*)"') { $Matches[1] } else { "" }
+        $en = if ($v -match 'enabled="([^"]*)"') { $Matches[1] } else { "" }
+        if ($cl -eq "true" -and $en -eq "true" -and
+            $t -match '^(?i)(Install|Install anyway|Pasang|Tetap pasang|Tetap instal|Izinkan|Allow|Continue|Continue installing|Lanjutkan|Accept|Terima|OK)$' -and
             $v -match 'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"') {
             $cx = [int](([int]$Matches[1] + [int]$Matches[3]) / 2)
             $cy = [int](([int]$Matches[2] + [int]$Matches[4]) / 2)
-            Write-Output "Auto-approving OEM install popup at ($cx, $cy)"
+            Write-Output "Auto-approving OEM install popup '$t' at ($cx, $cy)"
             & $adb shell input tap $cx $cy | Out-Null
             $approvedClicks++
             $tapped = $true
@@ -65,48 +67,24 @@ Write-Output "STDOUT: $stdout"
 if ($stderr) { Write-Output "STDERR: $stderr" }
 if ($stdout -notmatch "Success") { throw "ADB install failed!" }
 
-# Clear logcat & Launch Kreasiku!
+# Clear logcat & Launch Kreasiku cleanly via resolved activity!
 & $adb logcat -c
-Write-Output "Launching $pkg on device..."
-& $adb shell monkey -p $pkg -c android.intent.category.LAUNCHER 1 | Out-Null
-Start-Sleep -Seconds 6
+$act = (& $adb shell cmd package resolve-activity --brief $pkg | Select-Object -Last 1).Trim()
+Write-Output "Launching $act on device..."
+& $adb shell am start -W -n $act
+Start-Sleep -Seconds 5
 
 # Verify process is running
 $pidOut = (& $adb shell pidof $pkg) -join ""
 Write-Output "Running PID: $pidOut"
 if ([string]::IsNullOrWhiteSpace($pidOut)) {
     Write-Output "=== RECENT CRASH LOGCAT ==="
-    & $adb logcat -d -t 80 *:E
+    & $adb logcat -d -s MonoDroid:V AndroidRuntime:E
     throw "App did not remain running after launch!"
 }
 
-# Capture real Android tablet screenshots!
-function Save-DeviceScreen([string]$name) {
-    $out = Join-Path $ScreenshotOutDir $name
-    $bytes = & $adb exec-out screencap -p
-    # Use cmd /c redirection to preserve exact binary bytes cleanly in PowerShell 5.1
-    cmd /c "`"$adb`" exec-out screencap -p > `"$out`""
-    Write-Output "Captured Android device screenshot: $out ($( (Get-Item $out).Length ) bytes)"
-}
-
-Save-DeviceScreen "android-tablet-01-splash.png"
-
-# Tap "Jelajahi Kampung Pelangi" button on the left column (~x=260, y=680 in 1920x1200 landscape!)
-# First inspect actual screen dimensions & UI to tap accurately
-$sz = (& $adb shell wm size) -join " "
-Write-Output "Device wm size: $sz"
-& $adb shell input tap 320 675 | Out-Null
-Start-Sleep -Seconds 3
-Save-DeviceScreen "android-tablet-02-kampung.png"
-
-# Tap Rumah Lukis in left drawer (~x=150, y=380)
-& $adb shell input tap 150 380 | Out-Null
-Start-Sleep -Seconds 2
-# Draw a joyful finger swipe across the canvas!
-& $adb shell input swipe 700 450 1300 450 400 | Out-Null
-Start-Sleep -Milliseconds 600
-& $adb shell input swipe 720 530 1280 530 400 | Out-Null
-Start-Sleep -Seconds 1
-Save-DeviceScreen "android-tablet-03-studio.png"
-
+# Capture live Android verification screenshot
+$out = Join-Path $ScreenshotOutDir "android-tablet-01-splash.png"
+cmd /c "`"$adb`" exec-out screencap -p > `"$out`""
+Write-Output "Captured Android device screenshot: $out ($( (Get-Item $out).Length ) bytes)"
 Write-Output "=== ANDROID DEPLOYMENT & VERIFICATION SUCCEEDED ==="

@@ -35,6 +35,8 @@ public sealed partial class MainView : UserControl
     private DispatcherTimer? _toastTimer;
     private string _selectedColorHex = "#E55A43";
     private bool _shutdown;
+    private bool _compactPhoneMode;
+    private bool _userToggledDrawer;
 
     public MainView() : this(null, null) { }
 
@@ -69,6 +71,65 @@ public sealed partial class MainView : UserControl
         ApplyLocalization();
         OnStudioChanged(StudioKind.KampungPelangi);
         RefreshStarsAndProfile();
+        SetSplashVisible(true);
+
+        SizeChanged += (_, e) => ApplyResponsiveLayout(e.NewSize);
+        AttachedToVisualTree += (_, _) =>
+        {
+            ApplyResponsiveLayout(Bounds.Size);
+            Dispatcher.UIThread.Post(() => BtnSplashEnter.Focus());
+        };
+    }
+
+    private void SetSplashVisible(bool visible)
+    {
+        SplashOverlay.IsVisible = visible;
+        MainWorkspaceGrid.IsEnabled = !visible;
+        if (visible) Dispatcher.UIThread.Post(() => BtnSplashEnter.Focus());
+    }
+
+    private void ApplyResponsiveLayout(Size size)
+    {
+        if (size.Width <= 0 || size.Height <= 0) return;
+        bool compact = size.Height < 560 || size.Width < 960;
+        _compactPhoneMode = compact;
+
+        MainWorkspaceGrid.Margin = compact ? new Thickness(6, 4, 6, 5) : new Thickness(12, 8, 12, 10);
+        FluidIslandNav.Margin = compact ? new Thickness(0, 0, 0, 5) : new Thickness(0, 0, 0, 8);
+        BottomToolDock.Margin = compact ? new Thickness(0, 5, 0, 0) : new Thickness(0, 8, 0, 0);
+        LblDrawerToggle.IsVisible = compact;
+        CompanionBubble.MaxWidth = compact ? 310 : 420;
+        CompanionBubble.IsVisible = !compact;
+        TxtBrandSub.IsVisible = !compact;
+        TxtActiveStudioSub.IsVisible = !compact;
+        StudioHeaderBanner.Padding = compact ? new Thickness(10, 5) : new Thickness(12, 8);
+        StudioHeaderBanner.Margin = compact ? new Thickness(8, 6) : new Thickness(14, 12);
+        ApplyNavLabels();
+
+        if (!_userToggledDrawer)
+            StudioDrawerContainer.IsVisible = !compact;
+    }
+
+    private void ApplyNavLabels()
+    {
+        bool isId = _loc.CurrentLanguage == AppLanguage.Indonesian;
+        if (_compactPhoneMode)
+        {
+            LblNavWorld.Text = isId ? "Peta" : "Map";
+            LblNavPlayground.Text = isId ? "Main" : "Play";
+            LblNavGallery.Text = isId ? "Galeri" : "Gallery";
+            LblNavCredits.Text = isId ? "Kredit" : "Credits";
+            LblNavParent.IsVisible = false;
+        }
+        else
+        {
+            LblNavWorld.Text = _loc.T("nav.world");
+            LblNavPlayground.Text = _loc.T("nav.playground");
+            LblNavGallery.Text = _loc.T("nav.gallery");
+            LblNavCredits.Text = _loc.T("nav.credits");
+            LblNavParent.IsVisible = true;
+            LblNavParent.Text = _loc.T("nav.parent");
+        }
     }
 
     public void Shutdown()
@@ -165,7 +226,8 @@ public sealed partial class MainView : UserControl
         btn.Click += (_, _) =>
         {
             _audio.PlaySfx(UiSfxKind.ButtonPop, 0.65f);
-            SplashOverlay.IsVisible = false;
+            SetSplashVisible(false);
+            if (_compactPhoneMode) StudioDrawerContainer.IsVisible = false;
             if (meta.Kind == StudioKind.GaleriKarya)
                 OpenGalleryOverlay();
             else
@@ -347,11 +409,7 @@ public sealed partial class MainView : UserControl
 
     private void ApplyLocalization()
     {
-        LblNavWorld.Text = _loc.T("nav.world");
-        LblNavPlayground.Text = _loc.T("nav.playground");
-        LblNavGallery.Text = _loc.T("nav.gallery");
-        LblNavCredits.Text = _loc.T("nav.credits");
-        LblNavParent.Text = _loc.T("nav.parent");
+        ApplyNavLabels();
         TxtLangBadge.Text = _loc.CurrentLanguage == AppLanguage.Indonesian ? "ID" : "EN";
 
         TxtSplashEyebrow.Text = _loc.T("splash.eyebrow");
@@ -426,7 +484,7 @@ public sealed partial class MainView : UserControl
 
     private void OpenGalleryOverlay()
     {
-        SplashOverlay.IsVisible = false;
+        SetSplashVisible(false);
         ParentOverlay.IsVisible = false;
         GalleryOverlay.IsVisible = true;
         UpdateTopNavPills(StudioKind.GaleriKarya);
@@ -533,18 +591,19 @@ public sealed partial class MainView : UserControl
     private void OnToggleDrawerClick(object? s, RoutedEventArgs e)
     {
         _audio.PlaySfx(UiSfxKind.ButtonPop, 0.55f);
+        _userToggledDrawer = true;
         StudioDrawerContainer.IsVisible = !StudioDrawerContainer.IsVisible;
     }
 
-    private void OnBrandHomeClick(object? s, RoutedEventArgs e) { _audio.PlaySfx(UiSfxKind.ButtonPop); SplashOverlay.IsVisible = true; }
-    private void OnSplashEnterClick(object? s, RoutedEventArgs e) { _audio.PlaySfx(UiSfxKind.Fanfare, 0.65f); SplashOverlay.IsVisible = false; _game.NavigateTo(StudioKind.KampungPelangi); }
-    private void OnSplashQuickDrawClick(object? s, RoutedEventArgs e) { _audio.PlaySfx(UiSfxKind.Sparkle, 0.7f); SplashOverlay.IsVisible = false; _game.NavigateTo(StudioKind.RumahLukis); }
-    private void OnSplashCreditsClick(object? s, RoutedEventArgs e) { _audio.PlaySfx(UiSfxKind.Fanfare, 0.7f); SplashOverlay.IsVisible = false; _game.NavigateTo(StudioKind.CreditsParade); }
+    private void OnBrandHomeClick(object? s, RoutedEventArgs e) { _audio.PlaySfx(UiSfxKind.ButtonPop); SetSplashVisible(true); }
+    private void OnSplashEnterClick(object? s, RoutedEventArgs e) { _audio.PlaySfx(UiSfxKind.Fanfare, 0.65f); SetSplashVisible(false); _game.NavigateTo(StudioKind.KampungPelangi); }
+    private void OnSplashQuickDrawClick(object? s, RoutedEventArgs e) { _audio.PlaySfx(UiSfxKind.Sparkle, 0.7f); SetSplashVisible(false); _game.NavigateTo(StudioKind.RumahLukis); }
+    private void OnSplashCreditsClick(object? s, RoutedEventArgs e) { _audio.PlaySfx(UiSfxKind.Fanfare, 0.7f); SetSplashVisible(false); _game.NavigateTo(StudioKind.CreditsParade); }
 
-    private void OnNavWorldClick(object? s, RoutedEventArgs e) { _audio.PlaySfx(UiSfxKind.ButtonPop); SplashOverlay.IsVisible = false; GalleryOverlay.IsVisible = false; _game.NavigateTo(StudioKind.KampungPelangi); }
-    private void OnNavPlaygroundClick(object? s, RoutedEventArgs e) { _audio.PlaySfx(UiSfxKind.ButtonPop); SplashOverlay.IsVisible = false; GalleryOverlay.IsVisible = false; _game.NavigateTo(StudioKind.CreativePlayground); }
+    private void OnNavWorldClick(object? s, RoutedEventArgs e) { _audio.PlaySfx(UiSfxKind.ButtonPop); SetSplashVisible(false); GalleryOverlay.IsVisible = false; _game.NavigateTo(StudioKind.KampungPelangi); }
+    private void OnNavPlaygroundClick(object? s, RoutedEventArgs e) { _audio.PlaySfx(UiSfxKind.ButtonPop); SetSplashVisible(false); GalleryOverlay.IsVisible = false; _game.NavigateTo(StudioKind.CreativePlayground); }
     private void OnNavGalleryClick(object? s, RoutedEventArgs e) { _audio.PlaySfx(UiSfxKind.ButtonPop); OpenGalleryOverlay(); }
-    private void OnNavCreditsClick(object? s, RoutedEventArgs e) { _audio.PlaySfx(UiSfxKind.Sparkle); SplashOverlay.IsVisible = false; GalleryOverlay.IsVisible = false; _game.NavigateTo(StudioKind.CreditsParade); }
+    private void OnNavCreditsClick(object? s, RoutedEventArgs e) { _audio.PlaySfx(UiSfxKind.Sparkle); SetSplashVisible(false); GalleryOverlay.IsVisible = false; _game.NavigateTo(StudioKind.CreditsParade); }
 
     private void OnToggleLanguageClick(object? s, RoutedEventArgs e)
     {

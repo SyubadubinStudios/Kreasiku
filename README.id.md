@@ -9,19 +9,19 @@
 
 ---
 
-## Unduh Installer Multi-Platform (`v1.0.0`)
+## Unduh Installer Multi-Platform (`v1.0.1`)
 
-Semua paket instalasi tersedia langsung di **[GitHub Releases v1.0.0](https://github.com/SyubadubinStudios/Kreasiku/releases/tag/v1.0.0)**:
+Semua paket instalasi tersedia langsung di **[GitHub Releases v1.0.1](https://github.com/SyubadubinStudios/Kreasiku/releases/tag/v1.0.1)**:
 
 | Platform | Berkas Rilis | Keterangan |
 |---|---|---|
-| **Windows (Installer MSI)** | `Kreasiku-v1.0.0-win-x64-setup.msi` | Installer WiX MSI lengkap dengan pintasan Start Menu & Desktop |
-| **Windows (Portable ZIP)** | `Kreasiku-v1.0.0-win-x64-portable.zip` | *Self-contained*, ekstrak lalu jalankan `Kreasiku.exe` |
-| **Android (APK Siap Pasang)** | `Kreasiku-v1.0.0-android.apk` | APK bertanda tangan (`arm64-v8a` + `armeabi-v7a`, Android 7.0–16) |
-| **Android (Play Store AAB)** | `Kreasiku-v1.0.0-android-playstore.aab` | Android App Bundle bertanda tangan siap unggah ke Google Play Console |
-| **macOS (Apple Silicon)** | `Kreasiku-v1.0.0-osx-arm64.tar.gz` | Paket aplikasi `Kreasiku.app` *self-contained* |
-| **macOS (Intel)** | `Kreasiku-v1.0.0-osx-x64.tar.gz` | Paket aplikasi `Kreasiku.app` *self-contained* |
-| **Linux (x64)** | `Kreasiku-v1.0.0-linux-x64.tar.gz` | Biner *self-contained* + `install.sh` + pintasan `.desktop` |
+| **Windows (Installer MSI)** | `Kreasiku-v1.0.1-win-x64-setup.msi` | Installer WiX MSI lengkap dengan pintasan Start Menu & Desktop |
+| **Windows (Portable ZIP)** | `Kreasiku-v1.0.1-win-x64-portable.zip` | *Self-contained*, ekstrak lalu jalankan `Kreasiku.exe` |
+| **Android (APK Siap Pasang)** | `Kreasiku-v1.0.1-android.apk` | APK bertanda tangan (`arm64-v8a` + `armeabi-v7a`, responsif HP & Tablet) |
+| **Android (Play Store AAB)** | `Kreasiku-v1.0.1-android-playstore.aab` | Android App Bundle bertanda tangan (`versionCode 2`) siap Google Play Console |
+| **macOS (Apple Silicon)** | `Kreasiku-v1.0.1-osx-arm64.tar.gz` | Paket aplikasi `Kreasiku.app` *self-contained* |
+| **macOS (Intel)** | `Kreasiku-v1.0.1-osx-x64.tar.gz` | Paket aplikasi `Kreasiku.app` *self-contained* |
+| **Linux (x64)** | `Kreasiku-v1.0.1-linux-x64.tar.gz` | Biner *self-contained* + `install.sh` + pintasan `.desktop` |
 
 ---
 
@@ -65,9 +65,13 @@ Anak usia **4–12 tahun** bebas menjelajahi **Kampung Pelangi** — desa buku c
 |---|---|
 | ![Galeri Karya](docs/screenshots/09-galeri-karya.png) | ![Pawai Kredit](docs/screenshots/10-credits-parade.png) |
 
-### Teruji Langsung di Tablet Android (Huawei MatePad `AGS6-W09`) & Aset Play Store
+### Teruji Langsung di Smartphone & Tablet Android + Aset Play Store
 
-| Tangkapan Layar Langsung Tablet Android (`1920×1200`) | Feature Graphic Google Play (`1024×500`) |
+| Smartphone Android (`2712×1220` Splash) | Smartphone Android (`Kampung Pelangi`) |
+|---|---|
+| ![HP Android Splash](docs/playstore/assets/device/android-phone-01-splash.png) | ![HP Android Kampung](docs/playstore/assets/device/android-phone-02-kampung.png) |
+
+| Tablet Android (`1920×1200`) | Feature Graphic Google Play (`1024×500`) |
 |---|---|
 | ![Tablet Android Langsung](docs/playstore/assets/device/android-tablet-01-splash.png) | ![Feature Graphic Play Store](docs/playstore/assets/feature-graphic-1024x500.png) |
 

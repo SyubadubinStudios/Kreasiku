@@ -9,19 +9,19 @@
 
 ---
 
-## Downloads & Installers (`v1.0.0`)
+## Downloads & Installers (`v1.0.1`)
 
-Grab ready-to-install packages from **[GitHub Releases v1.0.0](https://github.com/SyubadubinStudios/Kreasiku/releases/tag/v1.0.0)**:
+Grab ready-to-install packages from **[GitHub Releases v1.0.1](https://github.com/SyubadubinStudios/Kreasiku/releases/tag/v1.0.1)**:
 
 | Platform | Package | Notes |
 |---|---|---|
-| **Windows (x64 Installer)** | `Kreasiku-v1.0.0-win-x64-setup.msi` | WiX MSI installer with Start Menu & Desktop shortcuts |
-| **Windows (x64 Portable)** | `Kreasiku-v1.0.0-win-x64-portable.zip` | Self-contained, extract & run `Kreasiku.exe` |
-| **Android (Direct APK)** | `Kreasiku-v1.0.0-android.apk` | Signed universal `arm64-v8a` + `armeabi-v7a` APK (Android 7.0–16) |
-| **Android (Google Play AAB)** | `Kreasiku-v1.0.0-android-playstore.aab` | Signed Android App Bundle ready for Google Play Console |
-| **macOS (Apple Silicon)** | `Kreasiku-v1.0.0-osx-arm64.tar.gz` | Self-contained `Kreasiku.app` bundle |
-| **macOS (Intel)** | `Kreasiku-v1.0.0-osx-x64.tar.gz` | Self-contained `Kreasiku.app` bundle |
-| **Linux (x64)** | `Kreasiku-v1.0.0-linux-x64.tar.gz` | Self-contained binary + `install.sh` + `.desktop` launcher |
+| **Windows (x64 Installer)** | `Kreasiku-v1.0.1-win-x64-setup.msi` | WiX MSI installer with Start Menu & Desktop shortcuts |
+| **Windows (x64 Portable)** | `Kreasiku-v1.0.1-win-x64-portable.zip` | Self-contained, extract & run `Kreasiku.exe` |
+| **Android (Direct APK)** | `Kreasiku-v1.0.1-android.apk` | Signed universal `arm64-v8a` + `armeabi-v7a` APK (Android 7.0–16, phone & tablet responsive) |
+| **Android (Google Play AAB)** | `Kreasiku-v1.0.1-android-playstore.aab` | Signed Android App Bundle (`versionCode 2`) ready for Google Play Console |
+| **macOS (Apple Silicon)** | `Kreasiku-v1.0.1-osx-arm64.tar.gz` | Self-contained `Kreasiku.app` bundle |
+| **macOS (Intel)** | `Kreasiku-v1.0.1-osx-x64.tar.gz` | Self-contained `Kreasiku.app` bundle |
+| **Linux (x64)** | `Kreasiku-v1.0.1-linux-x64.tar.gz` | Self-contained binary + `install.sh` + `.desktop` launcher |
 
 ---
 
@@ -65,9 +65,13 @@ Children aged **4–12** freely explore **Kampung Pelangi** (*Rainbow Village*) 
 |---|---|
 | ![Galeri Karya](docs/screenshots/09-galeri-karya.png) | ![Side-Scrolling Credits](docs/screenshots/10-credits-parade.png) |
 
-### Verified Live on Android Tablet (Huawei MatePad `AGS6-W09`) & Play Store Graphic
+### Verified Live on Android Phone & Tablet + Play Store Graphic
 
-| Live Android Tablet Capture (`1920×1200`) | Google Play Feature Graphic (`1024×500`) |
+| Live Android Phone (`2712×1220` Splash) | Live Android Phone (`Kampung Pelangi`) |
+|---|---|
+| ![Android Phone Splash](docs/playstore/assets/device/android-phone-01-splash.png) | ![Android Phone Kampung](docs/playstore/assets/device/android-phone-02-kampung.png) |
+
+| Live Android Tablet (`1920×1200`) | Google Play Feature Graphic (`1024×500`) |
 |---|---|
 | ![Android Tablet Live](docs/playstore/assets/device/android-tablet-01-splash.png) | ![Play Store Feature Graphic](docs/playstore/assets/feature-graphic-1024x500.png) |
 
